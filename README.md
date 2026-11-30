@@ -6,6 +6,12 @@ Adapted from **Google DeepMind’s Robotics Antigravity Plugin**. Their team cre
 
 The plugin includes bring-up workflows for **SO-101, I2RT YAM, and Franka FR3 Duo**. Other robots can use the same planning tools with a suitable model, or advertise their own actions through a small HTTP adapter. The robot project owns its drivers, calibration, cameras, and choice of vision model.
 
+| SO-101 | I2RT YAM | Franka FR3 Duo |
+| :---: | :---: | :---: |
+| ![Yellow SO-101 arm extended with its gripper open in MuJoCo](docs/images/so101.png) | ![I2RT YAM with a wrist camera above its parallel gripper in MuJoCo](docs/images/yam.png) | ![Both arms of the Franka FR3 Duo on a shared base in MuJoCo](docs/images/fr3-duo.png) |
+
+Each screenshot shows the final pose of the same 0.05 rad joint-planning example. On the FR3 Duo, the right arm performs the move. [Run the example](examples/plan-arm/README.md) · [Robot models from MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie/tree/79a68d43c43bf2a2b281495be4c0fe7759506db2)
+
 ## Install
 
 Use a Codex CLI with the `codex plugin` command. Register this repository as a marketplace and install the plugin:
@@ -39,6 +45,8 @@ python3 "$client" describe --environment virtual
 python3 "$client" call move_to --environment virtual --args '{"position_mm":35}'
 python3 "$client" call read_position --environment virtual
 ```
+
+![Terminal running move_to on the virtual stage, followed by read_position returning 35 mm](docs/images/workcell.png)
 
 ## Choose a starting point
 

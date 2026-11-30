@@ -1,0 +1,37 @@
+name: Test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  workcell:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s tests -v
+  plan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/checkout@v4
+        with:
+          repository: google-deepmind/mujoco_menagerie
+          ref: 79a68d43c43bf2a2b281495be4c0fe7759506db2
+          path: models
+          sparse-checkout: |
+            robotstudio_so101
+            i2rt_yam
+            franka_fr3
+            franka_fr3_duo
+      - run: python -m pip install mujoco numpy pillow
+      - run: |
+          python examples/plan-arm/plan.py models/robotstudio_so101/so101.xml
+          python examples/plan-arm/plan.py models/i2rt_yam/yam_linear_4310.xml
+          python examples/plan-arm/plan.py models/franka_fr3/fr3.xml
+          python examples/plan-arm/plan.py models/franka_fr3_duo/fr3_duo.xml --arm left
+          python examples/plan-arm/plan.py models/franka_fr3_duo/fr3_duo.xml --arm right

@@ -1,0 +1,20 @@
+Robotics Codex Plugin
+Independent community adaptation for OpenAI Codex. Apache License, Version 2.0.
+
+Robotics workflow skills, reference implementations, FR3 reference images, and
+rules derive from Google's Robotics Antigravity Plugin (Copyright 2026 Google
+LLC and contributors). Original copyright headers are retained.
+https://github.com/google-deepmind/robotics-antigravity-plugin/tree/0f640d8622c5d6335f068927d68a25958d0dda9a
+
+The eight mujoco-* API skills listed under MuJoCo in the repository README
+are derived from the MuJoCo project's doc/skills directory (Copyright
+DeepMind Technologies Limited and contributors).
+https://github.com/google-deepmind/mujoco/tree/0bfbc1a316f9548e50a3557b473b42fdfbace575/doc/skills
+MuJoCo distributes source code under Apache-2.0 and its ReStructuredText
+manual, images and videos under CC BY 4.0. This plugin links to that manual.
+https://github.com/google-deepmind/mujoco/blob/0bfbc1a316f9548e50a3557b473b42fdfbace575/README.md#license-and-disclaimer
+
+Changes include Codex packaging, skill discovery metadata, links and runtime
+instructions, a browser-based Studio workflow, publication workflow, physical
+controller guidance, and a project-defined workcell interface and example.
+External robot models, SDKs and services used at runtime retain their own terms.

@@ -1,0 +1,20 @@
+{
+  "name": "robotics",
+  "version": "0.1.0",
+  "description": "Use Codex with robot controllers, perception and manipulation workflows, and MuJoCo simulations.",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/kirmani/robotics-codex-plugin",
+  "skills": "./skills/",
+  "keywords": ["robotics", "simulation", "mujoco", "manipulation", "sim-to-real"],
+  "interface": {
+    "displayName": "Robotics",
+    "shortDescription": "Build, simulate, and operate robots with Codex",
+    "developerName": "Robotics Codex Plugin contributors",
+    "category": "Developer Tools",
+    "defaultPrompt": [
+      "What can the virtual robot in this project do?",
+      "Plan a pick-and-place task in MuJoCo and verify the result.",
+      "Help me connect my robot controller."
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "robotics-codex",
+  "interface": {"displayName": "Robotics for Codex"},
+  "plugins": [
+    {
+      "name": "robotics",
+      "source": {"source": "local", "path": "./plugins/robotics"},
+      "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+      "category": "Developer Tools"
+    }
+  ]
+}
